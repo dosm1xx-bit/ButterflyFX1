@@ -1,0 +1,47 @@
+name: Build Mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Раскладываем файлы по папкам
+        run: |
+          set -e
+          mkdir -p ButterflyFX/src/main/java/ru/butterflyfx/mixin
+          mkdir -p ButterflyFX/src/main/resources/assets/butterflyfx/sounds
+          mkdir -p ButterflyFX/src/main/resources/assets/butterflyfx/textures/item
+          mkdir -p ButterflyFX/src/main/resources/assets/butterflyfx/lang
+          mkdir -p ButterflyFX/src/main/resources/assets/butterflyfx/models/item
+          mkdir -p ButterflyFX/src/main/resources/assets/minecraft/models/item
+          find . -name "ButterflyFxClient.java"   -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/java/ru/butterflyfx/ \;
+          find . -name "ButterflyConfig.java"     -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/java/ru/butterflyfx/ \;
+          find . -name "ButterflyFlipState.java"  -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/java/ru/butterflyfx/ \;
+          find . -name "HeldItemRendererMixin*.java" -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/java/ru/butterflyfx/mixin/ \;
+          find . -name "butterflyfx.mixins.json"  -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/resources/ \;
+          find . -name "fabric.mod.json"          -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/resources/ \;
+          find . -name "sounds.json"              -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/resources/assets/butterflyfx/sounds.json \;
+          find . -name "butterfly_flip.ogg"       -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/resources/assets/butterflyfx/sounds/ \;
+          find . -name "butterfly_knife.png"      -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/resources/assets/butterflyfx/textures/item/ \;
+          find . -name "butterfly_knife.json"     -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/resources/assets/butterflyfx/models/item/ \;
+          find . -name "en_us.json"               -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/resources/assets/butterflyfx/lang/ \;
+          find . -name "ru_ru.json"               -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/resources/assets/butterflyfx/lang/ \;
+          find . -name "iron_sword.json"          -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/src/main/resources/assets/minecraft/models/item/ \;
+          find . -name "settings.gradle"          -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/ \;
+          find . -name "build.gradle"             -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/ \;
+          find . -name "gradle.properties"        -not -path "./ButterflyFX/*" -exec mv {} ButterflyFX/ \;
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Ставим Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14
+      - name: Сборка
+        run: cd ButterflyFX && gradle build --no-daemon
+      - name: Выкладываем jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ButterflyFX-jar
+          path: ButterflyFX/build/libs/*.jar
