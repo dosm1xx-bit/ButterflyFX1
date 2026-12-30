@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:item/handheld",
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "layer0": "butterflyfx:item/butterfly_knife",
+    "particle": "butterflyfx:item/butterfly_knife"
+  },
+  "elements": [
+    {
+      "name": "knife_body",
+      "from": [
+        2,
+        3,
+        7.0
+      ],
+      "to": [
+        14,
+        13,
+        7.5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          8,
+          7.25
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#layer0"
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#layer0"
+        },
+        "east": {
+          "uv": [
+            15,
+            0,
+            16,
+            16
+          ],
+          "texture": "#layer0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "texture": "#layer0"
+        }
+      }
+    }
+  ]
+}
