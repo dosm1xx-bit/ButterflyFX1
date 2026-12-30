@@ -1,0 +1,10 @@
+{
+  "butterfly_flip": {
+    "subtitle": "subtitles.butterflyfx.flip",
+    "sounds": [
+      {
+        "name": "butterflyfx:butterfly_flip"
+      }
+    ]
+  }
+}
